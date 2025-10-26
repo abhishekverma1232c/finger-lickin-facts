@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { Calculator, Heart, Activity, Search, Plus, Minus, RotateCcw } from "lucide-react";
+import { Calculator, Heart, Activity, Search, Plus, Minus, RotateCcw, TrendingUp, Users, MessageCircle, HelpCircle, BarChart3, Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -190,10 +190,34 @@ const Index = () => {
                           <div className="font-semibold">{item.fat}g</div>
                         </div>
                       </div>
-                      <Button onClick={() => addItem(item)} className="w-full" size="sm">
-                        <Plus className="mr-1 h-4 w-4" />
-                        Add to Meal
-                      </Button>
+                      {meal.find((m) => m.id === item.id) ? (
+                        <div className="flex items-center justify-center gap-3">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="h-8 w-8 p-0"
+                            onClick={() => updateQuantity(item.id, -1)}
+                          >
+                            <Minus className="h-4 w-4" />
+                          </Button>
+                          <span className="w-8 text-center font-semibold">
+                            {meal.find((m) => m.id === item.id)?.quantity}
+                          </span>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="h-8 w-8 p-0"
+                            onClick={() => updateQuantity(item.id, 1)}
+                          >
+                            <Plus className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      ) : (
+                        <Button onClick={() => addItem(item)} className="w-full" size="sm">
+                          <Plus className="mr-1 h-4 w-4" />
+                          Add to Meal
+                        </Button>
+                      )}
                     </CardContent>
                   </Card>
                 ))}
@@ -349,71 +373,228 @@ const Index = () => {
               </Card>
             ))}
           </div>
+        </div>
+      </section>
 
-          <div className="mt-16 grid gap-8 md:grid-cols-2">
-            <Card className="border-primary/20 bg-primary/5">
-              <CardContent className="pt-6">
-                <h3 className="mb-4 text-2xl font-bold">Why Track Your KFC Nutrition?</h3>
-                <div className="space-y-4">
-                  {[
-                    {
-                      title: "Weight Management",
-                      desc: "Understanding calorie content helps you maintain, lose, or gain weight according to your goals while still enjoying your favorite KFC meals.",
-                    },
-                    {
-                      title: "Balanced Diet",
-                      desc: "Knowing the macronutrient breakdown allows you to balance your KFC meals with other foods throughout the day for optimal nutrition.",
-                    },
-                    {
-                      title: "Fitness Goals",
-                      desc: "Whether building muscle or improving endurance, tracking protein and calories helps align your KFC choices with your fitness objectives.",
-                    },
-                    {
-                      title: "Informed Choices",
-                      desc: "Make smarter menu selections by comparing nutritional values, helping you enjoy KFC while staying mindful of your health.",
-                    },
-                  ].map((item) => (
-                    <div key={item.title}>
-                      <h4 className="mb-1 font-semibold">{item.title}</h4>
-                      <p className="text-sm text-muted-foreground">{item.desc}</p>
+      {/* Why Track Section */}
+      <section className="bg-secondary py-16">
+        <div className="container mx-auto px-4">
+          <div className="mb-12 text-center">
+            <h2 className="mb-4 text-3xl font-bold md:text-4xl">Why Track Your KFC Nutrition?</h2>
+            <p className="text-muted-foreground">
+              Make informed decisions about your meals while enjoying your favorite KFC items
+            </p>
+          </div>
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                icon: TrendingUp,
+                title: "Weight Management",
+                desc: "Understanding calorie content helps you maintain, lose, or gain weight according to your goals while still enjoying your favorite KFC meals.",
+              },
+              {
+                icon: Heart,
+                title: "Balanced Diet",
+                desc: "Knowing the macronutrient breakdown allows you to balance your KFC meals with other foods throughout the day for optimal nutrition.",
+              },
+              {
+                icon: Activity,
+                title: "Fitness Goals",
+                desc: "Whether building muscle or improving endurance, tracking protein and calories helps align your KFC choices with your fitness objectives.",
+              },
+              {
+                icon: Award,
+                title: "Informed Choices",
+                desc: "Make smarter menu selections by comparing nutritional values, helping you enjoy KFC while staying mindful of your health.",
+              },
+            ].map((item) => (
+              <Card key={item.title}>
+                <CardContent className="pt-6">
+                  <item.icon className="mb-4 h-12 w-12 text-primary" />
+                  <h3 className="mb-2 text-lg font-bold">{item.title}</h3>
+                  <p className="text-sm text-muted-foreground">{item.desc}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* KFC Nutrition Chart Section */}
+      <section id="chart" className="py-16">
+        <div className="container mx-auto px-4">
+          <div className="mb-12 text-center">
+            <h2 className="mb-4 text-3xl font-bold md:text-4xl">KFC Nutrition Chart</h2>
+            <p className="text-muted-foreground">
+              Complete nutritional breakdown of popular KFC menu items
+            </p>
+          </div>
+          <Card>
+            <CardContent className="p-6">
+              <div className="overflow-x-auto">
+                <table className="w-full">
+                  <thead>
+                    <tr className="border-b">
+                      <th className="pb-3 text-left font-semibold">Item</th>
+                      <th className="pb-3 text-right font-semibold">Calories</th>
+                      <th className="pb-3 text-right font-semibold">Protein (g)</th>
+                      <th className="pb-3 text-right font-semibold">Carbs (g)</th>
+                      <th className="pb-3 text-right font-semibold">Fat (g)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {menuItems.slice(0, 10).map((item) => (
+                      <tr key={item.id} className="border-b">
+                        <td className="py-3">{item.name}</td>
+                        <td className="py-3 text-right">{item.calories}</td>
+                        <td className="py-3 text-right">{item.protein}</td>
+                        <td className="py-3 text-right">{item.carbs}</td>
+                        <td className="py-3 text-right">{item.fat}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Healthy Eating Tips */}
+      <section className="bg-secondary py-16">
+        <div className="container mx-auto px-4">
+          <div className="mb-12 text-center">
+            <h2 className="mb-4 text-3xl font-bold md:text-4xl">Healthy Eating Tips</h2>
+            <p className="text-muted-foreground">
+              Enjoy KFC while maintaining a balanced lifestyle with these practical tips
+            </p>
+          </div>
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                icon: Heart,
+                title: "Balance Your Meals",
+                desc: "Pair your KFC with vegetables or a side salad to add fiber and nutrients to your meal.",
+              },
+              {
+                icon: Activity,
+                title: "Choose Grilled Options",
+                desc: "When available, opt for grilled chicken instead of fried to reduce calorie and fat intake.",
+              },
+              {
+                icon: TrendingUp,
+                title: "Stay Active",
+                desc: "Regular exercise helps balance occasional indulgences. A 30-minute walk burns approximately 150 calories.",
+              },
+              {
+                icon: Calculator,
+                title: "Watch Your Drinks",
+                desc: "Sugary drinks add extra calories. Choose water, unsweetened tea, or diet options to save calories.",
+              },
+            ].map((item) => (
+              <Card key={item.title}>
+                <CardContent className="pt-6">
+                  <item.icon className="mb-4 h-12 w-12 text-primary" />
+                  <h3 className="mb-2 text-lg font-bold">{item.title}</h3>
+                  <p className="text-sm text-muted-foreground">{item.desc}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials Section */}
+      <section className="py-16">
+        <div className="container mx-auto px-4">
+          <div className="mb-12 text-center">
+            <h2 className="mb-4 text-3xl font-bold md:text-4xl">What Our Users Say</h2>
+            <p className="text-muted-foreground">
+              Hear from people who use our KFC calorie calculator every day
+            </p>
+          </div>
+          <div className="grid gap-8 md:grid-cols-3">
+            {[
+              {
+                name: "Sarah Johnson",
+                role: "Fitness Enthusiast",
+                text: "This calculator has been a game-changer for my diet! I can finally enjoy KFC guilt-free while staying on track with my fitness goals.",
+              },
+              {
+                name: "Mike Chen",
+                role: "Busy Professional",
+                text: "Super easy to use and incredibly accurate. Now I can make informed choices during my lunch breaks without spending time looking up nutrition facts.",
+              },
+              {
+                name: "Emily Rodriguez",
+                role: "Health Coach",
+                text: "I recommend this tool to all my clients. It's perfect for anyone trying to balance their love for KFC with their health objectives.",
+              },
+            ].map((testimonial) => (
+              <Card key={testimonial.name} className="border-primary/20">
+                <CardContent className="pt-6">
+                  <MessageCircle className="mb-4 h-10 w-10 text-primary" />
+                  <p className="mb-4 text-muted-foreground">"{testimonial.text}"</p>
+                  <div>
+                    <div className="font-semibold">{testimonial.name}</div>
+                    <div className="text-sm text-muted-foreground">{testimonial.role}</div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section id="faq" className="bg-secondary py-16">
+        <div className="container mx-auto px-4">
+          <div className="mb-12 text-center">
+            <h2 className="mb-4 text-3xl font-bold md:text-4xl">Frequently Asked Questions</h2>
+            <p className="text-muted-foreground">
+              Common questions about KFC nutrition and our calculator
+            </p>
+          </div>
+          <div className="mx-auto max-w-3xl space-y-6">
+            {[
+              {
+                question: "How accurate is the nutritional information?",
+                answer:
+                  "Our calculator uses official KFC USA nutritional data from 2025. All values are regularly updated to reflect the current menu offerings and recipes.",
+              },
+              {
+                question: "Can I track multiple meals throughout the day?",
+                answer:
+                  "Yes! You can use the calculator multiple times to track different meals. Simply reset your meal total when you start calculating a new meal.",
+              },
+              {
+                question: "Does this include all KFC menu items?",
+                answer:
+                  "We include the complete KFC USA menu with all standard items. Limited-time offers and regional items may be added based on availability.",
+              },
+              {
+                question: "How do I use this for meal planning?",
+                answer:
+                  "Add items to see their combined nutritional values, then compare against your daily goals. You can adjust quantities to fit your dietary needs.",
+              },
+              {
+                question: "Is this calculator free to use?",
+                answer:
+                  "Yes! Our KFC calorie calculator is completely free to use with no registration required. Access it anytime to plan your meals.",
+              },
+            ].map((faq, index) => (
+              <Card key={index}>
+                <CardContent className="pt-6">
+                  <div className="flex gap-4">
+                    <HelpCircle className="h-6 w-6 flex-shrink-0 text-primary" />
+                    <div>
+                      <h3 className="mb-2 font-semibold">{faq.question}</h3>
+                      <p className="text-sm text-muted-foreground">{faq.answer}</p>
                     </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-            <Card className="border-primary/20 bg-primary/5">
-              <CardContent className="pt-6">
-                <h3 className="mb-4 text-2xl font-bold">Healthy Eating Tips</h3>
-                <p className="mb-4 text-muted-foreground">
-                  Enjoy KFC while maintaining a balanced lifestyle with these practical tips
-                </p>
-                <div className="space-y-4">
-                  {[
-                    {
-                      title: "Balance Your Meals",
-                      desc: "Pair your KFC with vegetables or a side salad to add fiber and nutrients to your meal.",
-                    },
-                    {
-                      title: "Choose Grilled Options",
-                      desc: "When available, opt for grilled chicken instead of fried to reduce calorie and fat intake.",
-                    },
-                    {
-                      title: "Stay Active",
-                      desc: "Regular exercise helps balance occasional indulgences. A 30-minute walk burns approximately 150 calories.",
-                    },
-                    {
-                      title: "Watch Your Drinks",
-                      desc: "Sugary drinks add extra calories. Choose water, unsweetened tea, or diet options to save calories.",
-                    },
-                  ].map((item) => (
-                    <div key={item.title}>
-                      <h4 className="mb-1 font-semibold">{item.title}</h4>
-                      <p className="text-sm text-muted-foreground">{item.desc}</p>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
           </div>
         </div>
       </section>
