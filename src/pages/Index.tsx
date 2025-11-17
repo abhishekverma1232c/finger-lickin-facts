@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { Link } from "react-router-dom";
 import { Calculator, Heart, Activity, Search, Plus, Minus, RotateCcw, TrendingUp, Users, MessageCircle, HelpCircle, BarChart3, Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -599,10 +600,184 @@ const Index = () => {
         </div>
       </section>
 
+      {/* Blog Section */}
+      <section className="py-16 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-bold mb-4">Understanding KFC Menu Nutrition</h2>
+              <p className="text-muted-foreground">A comprehensive guide to making informed choices at KFC</p>
+            </div>
+
+            <article className="prose prose-lg max-w-none">
+              <div className="bg-card p-8 rounded-lg border mb-8">
+                <h3 className="text-2xl font-semibold mb-4">The Complete Guide to KFC Menu Calories and Nutrition</h3>
+                
+                <p className="text-muted-foreground mb-6">
+                  When it comes to fast food, KFC has been a beloved choice for families and chicken lovers for decades. But understanding the nutritional content of your favorite KFC meals is crucial for maintaining a balanced diet. This comprehensive guide breaks down everything you need to know about KFC menu calories, helping you make informed decisions on your next visit.
+                </p>
+
+                <h4 className="text-xl font-semibold mb-3">Why Tracking KFC Calories Matters</h4>
+                <p className="text-muted-foreground mb-4">
+                  The average American consumes fast food multiple times per week, making it essential to understand what you're eating. KFC menu items can vary dramatically in caloric content—from a 130-calorie chicken breast to a 740-calorie Famous Bowl. By tracking your KFC nutrition, you can enjoy your favorite meals while staying within your daily caloric goals.
+                </p>
+
+                <h4 className="text-xl font-semibold mb-3">Breaking Down KFC's Core Menu Items</h4>
+                
+                <div className="mb-6">
+                  <h5 className="text-lg font-semibold mb-2">Original Recipe Chicken</h5>
+                  <p className="text-muted-foreground mb-3">
+                    KFC's signature Original Recipe chicken remains a popular choice. A chicken breast contains approximately 320 calories with 19g of protein, making it one of the higher-protein options. The drumstick, at 120 calories, offers a lighter alternative while still delivering that classic KFC flavor. The key to these items is the secret blend of 11 herbs and spices combined with the pressure-cooking method that creates the iconic crispy coating.
+                  </p>
+                </div>
+
+                <div className="mb-6">
+                  <h5 className="text-lg font-semibold mb-2">Extra Crispy Options</h5>
+                  <p className="text-muted-foreground mb-3">
+                    If you prefer a crunchier texture, KFC's Extra Crispy chicken provides just that—but at a caloric cost. An Extra Crispy breast contains about 390 calories, roughly 70 more than the Original Recipe. This difference comes from the additional breading and frying time required to achieve that extra crunch. Understanding these differences helps you balance taste preferences with nutritional goals.
+                  </p>
+                </div>
+
+                <div className="mb-6">
+                  <h5 className="text-lg font-semibold mb-2">Grilled Chicken: The Healthier Choice</h5>
+                  <p className="text-muted-foreground mb-3">
+                    For health-conscious customers, KFC's grilled chicken options shine. A grilled chicken breast contains just 210 calories and provides 38g of protein—making it an excellent choice for those watching their calorie intake or following a high-protein diet. The grilled drumstick at 90 calories offers even more flexibility for portion control without sacrificing satisfaction.
+                  </p>
+                </div>
+
+                <h4 className="text-xl font-semibold mb-3">Navigating KFC's Sides and Add-Ons</h4>
+                <p className="text-muted-foreground mb-4">
+                  While chicken is the star, sides can significantly impact your meal's total nutrition. The famous mashed potatoes with gravy clock in at 120 calories per serving, while coleslaw offers a refreshing 170-calorie option. The biscuits, beloved for their buttery flavor, add 180 calories to your meal. Mac and cheese, at 170 calories, provides comfort food satisfaction.
+                </p>
+
+                <p className="text-muted-foreground mb-4">
+                  Understanding these numbers allows you to build a balanced meal. For example, pairing grilled chicken with green beans (25 calories) and corn (70 calories) creates a satisfying meal under 400 calories, leaving room for your daily nutritional needs.
+                </p>
+
+                <h4 className="text-xl font-semibold mb-3">Smart Ordering Strategies at KFC</h4>
+                <p className="text-muted-foreground mb-4">
+                  Making healthier choices at KFC doesn't mean sacrificing flavor. Start by choosing grilled over fried when possible. Remove the skin from fried chicken to reduce calories by approximately 30%. Opt for vegetable sides like green beans or corn instead of higher-calorie options like mac and cheese or potato wedges.
+                </p>
+
+                <p className="text-muted-foreground mb-4">
+                  Another effective strategy is portion control. Instead of ordering a combo meal, build your own meal by selecting individual items. This approach gives you complete control over your caloric intake and ensures you're only eating what you truly want.
+                </p>
+
+                <h4 className="text-xl font-semibold mb-3">The Role of Protein in KFC Meals</h4>
+                <p className="text-muted-foreground mb-4">
+                  KFC meals are protein-rich, which is beneficial for muscle maintenance and satiety. A typical KFC meal can provide 30-50g of protein, helping you meet your daily protein requirements. This high protein content also helps you feel fuller longer, potentially reducing overall calorie consumption throughout the day.
+                </p>
+
+                <h4 className="text-xl font-semibold mb-3">Special Dietary Considerations</h4>
+                <p className="text-muted-foreground mb-4">
+                  For those with specific dietary needs, understanding KFC nutrition becomes even more important. Low-carb dieters can focus on grilled chicken with green beans. Those watching sodium should be aware that most KFC items are high in salt—a single chicken breast can contain over 1000mg of sodium, nearly half the recommended daily intake.
+                </p>
+
+                <p className="text-muted-foreground mb-6">
+                  For calorie-conscious individuals, using our KFC Calorie Calculator before ordering helps you plan your meal to align with your daily goals. By inputting various combinations, you can find the perfect balance between satisfaction and nutrition.
+                </p>
+
+                <div className="bg-primary/10 p-6 rounded-lg mb-6">
+                  <h4 className="text-xl font-semibold mb-3">Quick Tips for Healthier KFC Dining</h4>
+                  <ul className="space-y-2 text-muted-foreground">
+                    <li>• Choose grilled chicken over fried to save 100+ calories per piece</li>
+                    <li>• Skip the biscuit and save 180 calories</li>
+                    <li>• Request no sauce on your sandwich to reduce calories and sodium</li>
+                    <li>• Choose green beans or corn as your side instead of fries</li>
+                    <li>• Drink water instead of soda to eliminate 150-200 empty calories</li>
+                    <li>• Share a large meal with a friend to control portions</li>
+                  </ul>
+                </div>
+
+                <h4 className="text-xl font-semibold mb-3">Understanding the Bigger Picture</h4>
+                <p className="text-muted-foreground mb-4">
+                  While it's important to be mindful of nutrition, occasional indulgences are part of a balanced lifestyle. The key is awareness and moderation. Using tools like the KFC Calorie Calculator empowers you to make informed decisions that align with your health goals without eliminating foods you enjoy.
+                </p>
+
+                <p className="text-muted-foreground mb-4">
+                  Remember that one high-calorie meal doesn't derail a healthy diet—it's about your overall eating patterns. By understanding KFC menu nutrition and making conscious choices most of the time, you can enjoy your favorite meals guilt-free.
+                </p>
+
+                <h4 className="text-xl font-semibold mb-3">Conclusion</h4>
+                <p className="text-muted-foreground">
+                  Navigating the KFC menu doesn't have to be complicated. With knowledge of caloric content and smart ordering strategies, you can enjoy delicious chicken meals while maintaining your nutritional goals. Whether you're counting calories, tracking macros, or simply trying to make healthier choices, understanding KFC nutrition puts you in control of your dining experience. Use our calculator before your next visit to plan a meal that satisfies both your taste buds and your health objectives.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
       {/* Footer */}
-      <footer className="border-t bg-secondary py-8">
-        <div className="container mx-auto px-4 text-center text-sm text-muted-foreground">
-          <p>© 2025 KFC Calorie Calculator. All nutritional information is based on KFC USA menu data.</p>
+      <footer className="border-t bg-secondary py-12">
+        <div className="container mx-auto px-4">
+          <div className="max-w-6xl mx-auto">
+            <div className="grid md:grid-cols-4 gap-8 mb-8">
+              <div>
+                <h3 className="font-bold text-lg mb-4">KFC Calorie Calculator</h3>
+                <p className="text-sm text-muted-foreground">
+                  Your trusted tool for tracking KFC nutrition and making informed dining choices.
+                </p>
+              </div>
+              
+              <div>
+                <h4 className="font-semibold mb-4">Quick Links</h4>
+                <ul className="space-y-2 text-sm">
+                  <li>
+                    <Link to="/" className="text-muted-foreground hover:text-primary transition-colors">
+                      Home
+                    </Link>
+                  </li>
+                  <li>
+                    <a href="#calculator" className="text-muted-foreground hover:text-primary transition-colors">
+                      Calculator
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#nutrition-chart" className="text-muted-foreground hover:text-primary transition-colors">
+                      Nutrition Chart
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <h4 className="font-semibold mb-4">Legal</h4>
+                <ul className="space-y-2 text-sm">
+                  <li>
+                    <Link to="/terms" className="text-muted-foreground hover:text-primary transition-colors">
+                      Terms & Conditions
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/privacy" className="text-muted-foreground hover:text-primary transition-colors">
+                      Privacy Policy
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <h4 className="font-semibold mb-4">Contact</h4>
+                <ul className="space-y-2 text-sm">
+                  <li>
+                    <Link to="/contact" className="text-muted-foreground hover:text-primary transition-colors">
+                      Contact Us
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="border-t pt-8 text-center">
+              <p className="text-sm text-muted-foreground">
+                © 2025 KFC Calorie Calculator. All nutritional information is based on KFC USA menu data.
+              </p>
+              <p className="text-xs text-muted-foreground mt-2">
+                This website is not affiliated with or endorsed by KFC Corporation.
+              </p>
+            </div>
+          </div>
         </div>
       </footer>
     </div>
