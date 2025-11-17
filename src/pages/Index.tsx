@@ -70,15 +70,18 @@ const Index = () => {
               <span className="text-xl font-bold">KFC Calorie Calculator</span>
             </div>
             <div className="hidden gap-6 md:flex">
+              <Link to="/starbucks" className="text-sm font-medium hover:text-primary">
+                Starbucks Calculator
+              </Link>
               <a href="#calculator" className="text-sm font-medium hover:text-primary">
                 Calculator
               </a>
               <a href="#chart" className="text-sm font-medium hover:text-primary">
                 Chart
               </a>
-              <a href="#blog" className="text-sm font-medium hover:text-primary">
+              <Link to="/blog" className="text-sm font-medium hover:text-primary">
                 Blog
-              </a>
+              </Link>
               <a href="#faq" className="text-sm font-medium hover:text-primary">
                 FAQ
               </a>
@@ -724,9 +727,9 @@ const Index = () => {
                 <h4 className="font-semibold mb-4">Quick Links</h4>
                 <ul className="space-y-2 text-sm">
                   <li>
-                    <Link to="/" className="text-muted-foreground hover:text-primary transition-colors">
+                    <a href="#" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="text-muted-foreground hover:text-primary transition-colors cursor-pointer">
                       Home
-                    </Link>
+                    </a>
                   </li>
                   <li>
                     <a href="#calculator" className="text-muted-foreground hover:text-primary transition-colors">
@@ -734,7 +737,7 @@ const Index = () => {
                     </a>
                   </li>
                   <li>
-                    <a href="#nutrition-chart" className="text-muted-foreground hover:text-primary transition-colors">
+                    <a href="#chart" className="text-muted-foreground hover:text-primary transition-colors">
                       Nutrition Chart
                     </a>
                   </li>
